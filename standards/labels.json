@@ -197,8 +197,8 @@
     {
       "name": "needs-human",
       "color": "#D93F0B",
-      "description": "Renovate: update needs human review before merge",
-      "repos": [".github", "bronzeward", "parley"]
+      "description": "Needs the owner: a Renovate PR to review, or an issue item beyond a quick answer",
+      "repos": [".github", "bronzeward", "parley", "opsmaster"]
     },
     {
       "name": "unattended",
