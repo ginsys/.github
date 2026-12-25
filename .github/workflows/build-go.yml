@@ -8,6 +8,11 @@ name: Build Go release
 on:
   workflow_call:
     inputs:
+      use-self-hosted:
+        description: Use the Ginsys ARC pool for trusted runs; enable only in an admitted repository.
+        type: boolean
+        required: false
+        default: false
       tag:
         description: The tag being released, as release.yml outputs it. It stamps the build and the archive names.
         type: string
@@ -39,7 +44,7 @@ defaults:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.use-self-hosted && github.repository_owner == 'ginsys' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'autops-kube-ginsys' || 'ubuntu-latest' }}
     timeout-minutes: 30
     permissions:
       contents: read

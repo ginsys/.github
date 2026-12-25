@@ -10,13 +10,19 @@ name: Changelog fragment
 
 on:
   workflow_call:
+    inputs:
+      use-self-hosted:
+        description: Use the Ginsys ARC pool for trusted runs; enable only in an admitted repository.
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   changelog-fragment:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.use-self-hosted && github.repository_owner == 'ginsys' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'autops-kube-ginsys' || 'ubuntu-latest' }}
     timeout-minutes: 3
     permissions:
       contents: read

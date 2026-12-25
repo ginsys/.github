@@ -169,6 +169,12 @@ requests: `git ls-remote --heads origin 'release/*'` and
 The same second state follows if another change merges in the seconds after the last poll: the
 release commit sits on a newer tip and the script makes no tag.
 
+## Runner choice for shared workflows
+
+`changelog-fragment.yml`, `release.yml`, `build-go.yml` and `publish-github.yml` accept `use-self-hosted: true`. Enable it only once the calling repository is admitted to the Ginsys ARC runner group and its dry run passes there. The shared workflows default to hosted; even with opt-in, fork PRs, merge-queue events and callers outside Ginsys stay hosted. Runner selection does not change permissions or the release environment. The `.github` release dry run opts in and uses ARC for its before/after checks on trusted events.
+
+For an existing caller pinned to a commit, update the pin and set the input together. First verify the job was assigned to `autops-kube-ginsys` on a same-repo dry run, including artifact upload and download where used. Do not dispatch a real release just to check the runner.
+
 ## The release workflow
 
 `release.yml` is a reusable workflow that runs the release script on the caller's repository. A caller

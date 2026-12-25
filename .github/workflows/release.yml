@@ -13,6 +13,11 @@ name: Release
 on:
   workflow_call:
     inputs:
+      use-self-hosted:
+        description: Use the Ginsys ARC pool for trusted runs; enable only in an admitted repository.
+        type: boolean
+        required: false
+        default: false
       action:
         description: >-
           One of release, release-as-beta, release-as-rc, release-as-stable, start-next-minor,
@@ -46,7 +51,7 @@ permissions:
 
 jobs:
   guard:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.use-self-hosted && github.repository_owner == 'ginsys' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'autops-kube-ginsys' || 'ubuntu-latest' }}
     timeout-minutes: 10
     # pull-requests: read for `gh pr list` in --check. A job block sets every other scope to none, and
     # a called job cannot hold more than its caller granted, so the caller grants it too.
@@ -117,7 +122,7 @@ jobs:
   release:
     needs: guard
     if: ${{ !inputs.dry_run }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.use-self-hosted && github.repository_owner == 'ginsys' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'autops-kube-ginsys' || 'ubuntu-latest' }}
     # The wait inside release.sh ends at WAIT_DEADLINE (50 minutes, set on the Release step below); the
     # steps after it take a few minutes. A job limit below that would cancel a run that is still waiting.
     timeout-minutes: 120
