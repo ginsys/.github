@@ -12,7 +12,7 @@ self-hosted services, and a few CLIs.
 | [octodns-gitops](https://github.com/ginsys/octodns-gitops) | GitOps tooling for OctoDNS: processors, CLI wrappers, workflow automation |
 | [discourse](https://github.com/ginsys/discourse) | Discourse container images built for Kubernetes |
 | [goshlink](https://github.com/ginsys/goshlink) | CLI for Shlink short links |
-| [parley](https://github.com/ginsys/parley) | Bridge for authorized messages between Claude Code and Codex CLI sessions |
+| [parley](https://github.com/ginsys/parley) | Bridge for authorized messages between Claude Code and Codex CLI sessions (in development) |
 | [truenas-cert-sync](https://github.com/ginsys/truenas-cert-sync) | Deploy certificates from a Kubernetes cluster to TrueNAS |
 
 Repository standards (settings policy, labels, shared workflows) live in
