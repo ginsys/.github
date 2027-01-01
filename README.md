@@ -26,10 +26,11 @@ merge queue. Before going public it was private on this org's GitHub Free plan, 
 rulesets (403), auto-merge (silently ignored) and secret scanning (422) on private repos entirely.
 
 opsmaster is private on this org's GitHub Free plan and hits those same three walls, so its
-policy block pins `allow_auto_merge`/`allow_forking`/`security.*` to its actual live values
-instead of inheriting the shared defaults, and declares no `rulesets:` block. Labels and settings
-are audited and applied the same as any other managed repo; only rulesets are unmanaged there
-until it can go public. Its label set was imported unchanged rather than migrated to this repo's
+policy block pins `allow_auto_merge`/`allow_forking` and the secret-scanning keys to its actual
+live values instead of inheriting the shared defaults, marks private vulnerability reporting and
+code scanning `unmanaged`, and declares no `rulesets:` block. Labels and settings
+are audited and applied the same as any other managed repo; only rulesets and those two security
+keys are unmanaged there until it can go public. Its label set was imported unchanged rather than migrated to this repo's
 taxonomy — see `standards/labels.md`'s opsmaster exception note. Any future private-repo
 onboarding hits the same three walls until it too goes public.
 

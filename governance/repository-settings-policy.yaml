@@ -37,6 +37,9 @@ github_defaults:
     # Renovate's vulnerabilityAlerts lane (go-kure/.github renovate/shared.json, extended by
     # every managed repo's renovate.json) covers this; Dependabot security PRs would duplicate it.
     dependabot_security_updates: disabled
+    # Both record the live state. Turning them on is a separate decision (ginsys/.github#37).
+    private_vulnerability_reporting: disabled
+    code_scanning: disabled
   # An empty map, never absent: the script's check_requirements exits when the key is missing.
   # Every ruleset in this org is repo-scoped under github_repos.<repo>.rulesets — a ruleset here
   # would need a repos: scope that is re-edited on every onboarding.
@@ -191,6 +194,9 @@ github_repos:
     security:
       secret_scanning: disabled
       secret_scanning_push_protection: disabled
+      # GitHub does not offer these two for a private repository on the Free plan.
+      private_vulnerability_reporting: unmanaged
+      code_scanning: unmanaged
     # No rulesets block: private + Free plan gets a 403 on ruleset creation. Branch protection
     # here stays whatever it is today, unmanaged by this tooling.
 
