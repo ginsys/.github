@@ -34,7 +34,7 @@ by the forge.
 |---|---|---|
 | `type/` | `investigation`, `decision`, `specification`, `implementation`, `validation`, `bug`, `feature` | exactly one per issue |
 | `status/` | `in-progress`, `needs-review`, `needs-refinement` | `in-progress` and `needs-review` are mutually exclusive; `needs-refinement` may coexist with either |
-| `do/` | `now`, `next`, `later`, `deferred` (bronzeward only so far) | when an issue is worked, one per issue: `now` is the current target and is worked now; `next` follows it and becomes `now` in time; `later` is valid but not scheduled, and some become `next`; `deferred` stays deferred until a maintainer changes it, and the issue carries one written line saying why it was deferred |
+| `do/` | `now`, `next`, `later`, `deferred` | when an issue is worked, one per issue: `now` is the current target and is worked now; `next` follows it and becomes `now` in time; `later` is valid but not scheduled, and some become `next`; `deferred` stays deferred until a maintainer changes it, and the issue carries one written line saying why it was deferred |
 | `area/` | `api`, `database`, `secrets`, `compiler`, `publisher`, `operations`, `transport`, `observer`, `observability`, `design`, `docs`, `ci`, `store`, `dispatch`, `controller`, `adapters`, `workflow-automation` (`.github` only) | any number; open namespace (below) |
 | none | `dependencies`, `unattended`, `security` | applied by Renovate to PRs; never chosen by a person |
 | none | `needs-human` | on a pull request, applied by Renovate and never chosen by a person; on an issue, an item that needs the owner beyond a quick answer, chosen by a lead |
@@ -70,15 +70,14 @@ created directly on a repo to unblock triage, but **the same unit of work back-f
 
 ## Repo scoping
 
-Every label carries a `repos` list. A label without `repos` applies to every managed repo; a
-scoped one is required only on the listed repos and reported as extra elsewhere. When a repo is
-onboarded, widen the scope of the labels it shares rather than duplicating entries.
+A label without a `repos` list applies to every managed repo; a scoped one is required only on the
+listed repos and reported as extra elsewhere. When a repo is onboarded, widen the scope of the
+labels it shares rather than duplicating entries.
 
-`.github` carries only the generic labels: `type/bug`, `type/feature`, the four Renovate
-labels and `area/workflow-automation`, which marks issues about the automation that moves work
-through review, CI, release and dependency flow. bronzeward and parley both use the full work-type
-and `status/` label set for their tracking workflow; the `do/` labels are declared on bronzeward
-only so far, and another repo opts in at its own retriage. Their `area/`
+`.github` carries only the generic labels: `type/bug`, `type/feature`, the four `do/` labels, the
+four Renovate labels and `area/workflow-automation`, which marks issues about the automation that
+moves work through review, CI, release and dependency flow. bronzeward and parley both use the full
+work-type and `status/` label set for their tracking workflow. Their `area/`
 labels differ per repo and stay scoped to it. `type/bug` and
 `type/feature` are declared on every managed repo on purpose: where the targets are declared, the
 settings script *renames* GitHub's default `bug`/`enhancement` labels to them, which keeps issue

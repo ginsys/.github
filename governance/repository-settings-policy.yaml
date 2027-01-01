@@ -124,7 +124,9 @@ github_repos:
             max_entries_to_merge: 1
             max_entries_to_build: 1
             min_entries_to_merge_wait_minutes: 0
-            check_response_timeout_minutes: 60
+            # Owner's decision, 19 December 2026: jobs waited 20 to 40 minutes for a runner and
+            # a request fell out of the queue 4 minutes too late.
+            check_response_timeout_minutes: 120
       # Copilot code review, declared disabled so enabling it later is a one-word policy change.
       # Created by the first apply (id 22481159): GitHub accepts the copilot_code_review rule
       # type on this plan.
