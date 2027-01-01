@@ -29,9 +29,10 @@ opsmaster is private on this org's GitHub Free plan and hits those same three wa
 policy block pins `allow_auto_merge`/`allow_forking` and the secret-scanning keys to its actual
 live values instead of inheriting the shared defaults, marks private vulnerability reporting and
 code scanning `unmanaged`, and declares no `rulesets:` block. Labels and settings
-are audited and applied the same as any other managed repo; only rulesets and those two security
-keys are unmanaged there until it can go public. Its label set was imported unchanged rather than migrated to this repo's
-taxonomy — see `standards/labels.md`'s opsmaster exception note. Any future private-repo
+are audited and applied the same as any other managed repo; what the policy manages elsewhere but
+not there is the rulesets and those two security keys, until it can go public. The policy declares
+no Actions permissions for any repo. Its label set was imported unchanged rather than migrated to
+this repo's taxonomy — see `standards/labels.md`'s opsmaster exception note. Any future private-repo
 onboarding hits the same three walls until it too goes public.
 
 ## What is here
